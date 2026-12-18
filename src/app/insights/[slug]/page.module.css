@@ -1,0 +1,67 @@
+.header {
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+
+.header a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 550;
+}
+
+.header a:first-child svg {
+  width: clamp(44px, 4.1vw, 62px);
+}
+
+.header a:hover {
+  color: var(--gold);
+}
+
+.guide {
+  width: var(--width);
+  max-width: 740px;
+  margin: clamp(54px, 6vw, 96px) auto;
+}
+
+.guide h1 {
+  margin-block: 24px;
+  font-size: clamp(2.8rem, 5.25vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.lead {
+  font-size: clamp(1.14rem, 1.6vw, 1.42rem);
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.guide section {
+  margin-top: 38px;
+}
+
+.guide h2 {
+  margin-bottom: 12px;
+  font-size: clamp(1.9rem, 3vw, 2.5rem);
+}
+
+.guide section p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--ink);
+}
+
+.guide footer {
+  margin-top: 48px;
+  padding-top: 36px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}

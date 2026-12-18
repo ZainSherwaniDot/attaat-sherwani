@@ -1,0 +1,129 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: var(--header-height);
+  background: var(--paper);
+  border-bottom: 1px solid #172c431c;
+}
+
+.bar {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  justify-self: start;
+}
+
+.logo svg {
+  width: clamp(50px, 4.1vw, 62px);
+  height: auto;
+}
+
+.toggle {
+  display: none;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 3vw, 48px);
+}
+
+.links a {
+  position: relative;
+  padding: 10px 0;
+  color: #27374b;
+  line-height: 1.4;
+  font-size: clamp(0.91rem, 1.1vw, 1.02rem);
+  font-weight: 550;
+}
+
+.links a::after {
+  content: "";
+  position: absolute;
+  bottom: 1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: #bb914c;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 180ms;
+}
+
+.links a:hover::after,
+.links a[aria-current]::after {
+  transform: scaleX(1);
+}
+
+.contact.contact {
+  justify-self: end;
+  padding: 0.8em 1.45em;
+  min-height: 3em;
+  font-size: clamp(0.88rem, 1.04vw, 0.975rem);
+}
+
+@media (max-width: 800px) {
+  .bar {
+    display: flex;
+    gap: 16px;
+  }
+
+  .logo {
+    margin-right: auto;
+  }
+
+  .logo svg {
+    width: 46px;
+  }
+
+  .toggle {
+    display: grid;
+    place-items: center;
+    order: 1;
+    width: 44px;
+    height: 44px;
+    background: transparent;
+    border: none;
+    margin-right: -10px;
+  }
+
+  .contact.contact {
+    gap: 8px;
+    font-size: 0.82rem;
+    padding: 0.7em 1em;
+  }
+
+  .links {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    padding: 14px 6% 22px;
+    background: var(--paper);
+    box-shadow: 0 20px 24px #12243914;
+    border-top: 1px solid var(--line);
+  }
+
+  .links[data-open="true"] {
+    display: grid;
+    gap: 0;
+  }
+
+  .links a {
+    font-size: 1.06rem;
+    padding: 14px 0;
+  }
+
+  .links a::after {
+    display: none;
+  }
+
+  .links a[aria-current] {
+    color: var(--gold);
+  }
+}

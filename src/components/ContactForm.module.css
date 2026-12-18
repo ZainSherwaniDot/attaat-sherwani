@@ -1,0 +1,70 @@
+.form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 18px;
+  color-scheme: dark;
+}
+
+.form label {
+  display: grid;
+  gap: 9px;
+  font-weight: 500;
+  font-size: 0.92rem;
+}
+
+.form :is(input, select, textarea) {
+  border: 1px solid #ffffff57;
+  background: #ffffff08;
+  font-size: 1rem;
+  font-weight: 400;
+  border-radius: 4px;
+  padding: 13px;
+  min-width: 0;
+  width: 100%;
+  line-height: 1.45;
+}
+
+.form :is(input, select, textarea):focus-visible {
+  border-color: var(--sand);
+  outline: 1px solid var(--sand);
+  outline-offset: 0;
+}
+
+.form option {
+  background: var(--navy);
+}
+
+.form textarea {
+  resize: vertical;
+}
+
+.row {
+  grid-column: 1 / -1;
+}
+
+.submit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+}
+
+.submit button {
+  --fill: var(--sand);
+  --text: var(--navy);
+}
+
+.submit button:hover {
+  --fill: #efd3a1;
+}
+
+.submit p {
+  font-size: 0.88rem;
+  color: #c5ced9;
+}
+
+@media (max-width: 520px) {
+  .form {
+    grid-template-columns: 1fr;
+  }
+}
